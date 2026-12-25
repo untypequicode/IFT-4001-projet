@@ -28,7 +28,8 @@ find "$TARGET_DIR" -name "*.mzn" -type f | while read -r file; do
         awk -v target="$target_col" '
             # CAS 1 : Détecter les lignes de séparation (ex: % === ou ===)
             # On cherche au moins trois "=" consécutifs
-            /===+/ {
+            # Seulement dans les commentaires : une chaine de texte ne doit jamais etre touchee
+            /^[[:space:]]*%.*===+/ {
                 # On regarde si la ligne commence par un %
                 prefix = ($0 ~ /^[[:space:]]*%/) ? "% " : ""
 
